@@ -1,0 +1,25 @@
+{% load static %}
+
+<!DOCTYPE html>
+
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>Beans Wheel</title>
+    <link rel="stylesheet" href="{% static 'mypolls/style.css' %}">
+</head>
+ <body>
+    <h1>Beans Wheel</h1>
+
+    {% if questions %}
+        <ul>
+        {% for question in questions %}
+            <li><a href="{% url 'detail' question.id %}">{{ question.question_text }}</a></li>
+        {% endfor %}
+        </ul>
+    {% else %}
+        <p>لا توجد أسئلة متاحة حالياً.</p>
+    {% endif %}
+
+ </body>
+</html>
