@@ -5,3 +5,4 @@ class QuestionForm(forms.Form):
         label='نص السؤال',
         max_length=200
     )
+    image = forms.ImageField(label='صورة (اختياري)', required=False)

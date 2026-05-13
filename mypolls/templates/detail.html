@@ -1,21 +1,30 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
     <title>التصويت</title>
+    <link rel="stylesheet" href="{% static 'mypolls/style.css' %}">
 </head>
 <body>
     <form action="{% url 'vote' question.id %}" method="post">
         {% csrf_token %}
         <fieldset>
+            {% if question.image %}
+                <img src="{{ question.image.url }}" alt="صورة السؤال" class="question-image">
+            {% endif %}
             <legend><h1>{{ question.question_text }}</h1></legend>
 
             {% if error_message %}<p><strong>{{ error_message }}</strong></p>{% endif %}
 
-            {% for choice in question.choice_set.all %}
-                <input type="radio" name="choice" id="choice{{ forloop.counter }}" value="{{ choice.id }}">
-                <label for="choice{{ forloop.counter }}">{{ choice.choice_text }}</label><br>
-            {% endfor %}
+            <ul class="choices">
+                {% for choice in question.choice_set.all %}
+                    <li>
+                        <input type="radio" name="choice" id="choice{{ forloop.counter }}" value="{{ choice.id }}">
+                        <label for="choice{{ forloop.counter }}">{{ choice.choice_text }}</label>
+                    </li>
+                {% endfor %}
+            </ul>
         </fieldset>
         <input type="submit" value="صوّت الآن">
     </form>

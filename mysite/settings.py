@@ -120,5 +120,7 @@ USE_TZ = True
 STATIC_URL = 'static/'
 STATICFILES_DIRS = [BASE_DIR / "static"]
 LOGIN_REDIRECT_URL = '/mypolls/'
-LOGIN_REDIRECT_URL = '/mypolls/'
+LOGOUT_REDIRECT_URL = '/mypolls/'
 
+MEDIA_URL = '/media/'
+MEDIA_ROOT = BASE_DIR / 'media'

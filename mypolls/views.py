@@ -40,11 +40,12 @@ def vote(request, question_id):
 @login_required
 def add_question(request):
     if request.method == 'POST':
-        form = QuestionForm(request.POST)
+        form = QuestionForm(request.POST, request.FILES)
         if form.is_valid():
             Question.objects.create(
                 question_text=form.cleaned_data['question_text'],
-                pub_date=timezone.now()
+                pub_date=timezone.now(),
+                image=form.cleaned_data['image']
             )
             return HttpResponseRedirect('/mypolls/')
     else:
